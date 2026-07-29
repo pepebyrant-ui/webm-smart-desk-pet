@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>桌宠</title>
+  <style>
+    * { margin: 0; padding: 0; border: 0; outline: 0; }
+    body {
+      background: transparent;
+      overflow: hidden;
+      width: 300px;
+      height: 300px;
+    }
+    #zhc_petCanvas {
+      display: block;
+      width: 300px;
+      height: 300px;
+    }
+    #zhc_contextMenu {
+      display: none; position: absolute; background: white;
+      border: 1px solid #ccc; box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+      z-index: 1000; list-style: none; padding: 4px 0; font-size: 14px;
+    }
+    #zhc_contextMenu li { padding: 6px 20px; cursor: pointer; }
+    #zhc_contextMenu li:hover { background: #eee; }
+    #zhc_settingsPanel {
+      display: none; position: absolute; top: 10px; left: 10px;
+      background: white; border: 1px solid black; padding: 15px;
+      z-index: 1001; border-radius: 8px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="zhc_petCanvas"></canvas>
+
+  <ul id="zhc_contextMenu">
+    <li data-mode="wander">自由活动</li>
+    <li data-mode="sleep">睡觉</li>
+    <li data-mode="sit">坐下</li>
+    <li data-mode="special">特殊动作</li>
+    <li data-mode="zhc_settings">设置</li>
+  </ul>
+
+  <div id="zhc_settingsPanel">
+    <h3>动画资源 (.webm)</h3>
+    <label>站立: <input type="file" id="zhc_still" accept=".webm"></label><br>
+    <label>行走: <input type="file" id="zhc_walk" accept=".webm"></label><br>
+    <label>睡觉: <input type="file" id="zhc_sleep" accept=".webm"></label><br>
+    <label>坐下: <input type="file" id="zhc_sit" accept=".webm"></label><br>
+    <label>戳一戳: <input type="file" id="zhc_poke" accept=".webm"></label><br>
+    <label>特殊: <input type="file" id="zhc_special" accept=".webm"></label><br>
+    <label>语音 (.mp3): <input type="file" id="zhc_audio" accept="audio/mpeg"></label><br>
+    <hr>
+    <h3>百度语音识别设置</h3>
+    <label>AppID: <input type="text" id="zhc_baiduAppId" placeholder="百度 App ID"></label><br>
+    <label>API Key: <input type="text" id="zhc_baiduApiKey" placeholder="百度 API Key"></label><br>
+    <label>Secret Key: <input type="text" id="zhc_baiduSecretKey" placeholder="百度 Secret Key"></label><br>
+    <hr>
+    <h3>DeepSeek 对话设置</h3>
+    <label>API Key: <input type="password" id="zhc_deepSeekKey" placeholder="sk-..."></label><br>
+    <button id="zhc_saveSettings">保存</button>
+    <button id="zhc_closeSettings">关闭</button>
+  </div>
+
+  <script src="pet-renderer.js"></script>
+</body>
+</html>
